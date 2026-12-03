@@ -1,7 +1,9 @@
 import type {
   DatasourceTable,
   IDeterministic,
+  ParsedService,
   ServiceByField,
+  ServiceMethod,
   Type,
   TypeField,
 } from "@deterministic-code/deterministic-generators-common/parser";
@@ -14,6 +16,59 @@ export const ROUTES_YAML = "routes.yaml";
 
 export const typeHasTag = (type: Type, tag: string): boolean =>
   type.tags.includes(tag);
+
+export const serviceHasTag = (service: ParsedService, tag: string): boolean =>
+  service.tags.includes(tag);
+
+export const CRUD_SERVICE_TAG = "crud_service";
+export const CUSTOM_SERVICE_TAG = "custom_service";
+
+export const crudServicesOf = (spec: IDeterministic): ParsedService[] =>
+  spec.services.services.filter((s) => serviceHasTag(s, CRUD_SERVICE_TAG));
+
+export const boundTypeName = (service: ParsedService): string => {
+  const name = service.types[0];
+  if (name === undefined || service.types.length !== 1) {
+    throw new Error(`service '${service.name}' needs exactly one bound type`);
+  }
+  return name;
+};
+
+export type CrudConvention =
+  | { kind: "get_by"; field: string }
+  | { kind: "update_by" }
+  | { kind: "delete_by" };
+
+export const crudConvention = (
+  method: ServiceMethod,
+  bound: Type,
+): CrudConvention => {
+  const getBy = /^get_by_(.+)$/.exec(method.name);
+  if (getBy !== null) {
+    const field = getBy[1]!;
+    const found = bound.fields.find((f) => f.name === field);
+    if (found === undefined) {
+      throw new Error(
+        `get_by_${field}: field '${field}' missing on ${bound.name}`,
+      );
+    }
+    if (method.input !== found.type || method.output !== `${bound.name}[]`) {
+      throw new Error(
+        `${method.name}: expected input ${found.type} output ${bound.name}[]`,
+      );
+    }
+    return { kind: "get_by", field };
+  }
+  if (method.name === "update_by" || method.name === "delete_by") {
+    if (method.input !== bound.name || method.output !== bound.name) {
+      throw new Error(
+        `${method.name}: expected input ${bound.name} output ${bound.name}`,
+      );
+    }
+    return { kind: method.name };
+  }
+  throw new Error(`unknown method convention: ${method.name}`);
+};
 
 export const typesWithTag = (types: readonly Type[], tag: string): Type[] =>
   types.filter((type) => typeHasTag(type, tag));
