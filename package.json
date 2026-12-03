@@ -99,7 +99,7 @@
     "typecheck": "tsc -p tsconfig.build.json --noEmit",
     "typecheck:exports": "tsc -p tsconfig.exports.json --noEmit",
     "typecheck:src-consumer": "tsc -p tsconfig.src-consumer.json --noEmit",
-    "test": "node --experimental-strip-types --test src/routes-api-converter.test.ts src/spec-types.test.ts src/casing-strategy.test.ts src/datasource-naming.test.ts src/paths.test.ts src/pluralizer.test.ts src/settings.test.ts src/reference-verifier.test.ts src/datasource-type-tree.test.ts src/deterministic-type-converter.test.ts src/deterministic-default-value-converter.test.ts && tsc -p tsconfig.exports.json --noEmit && tsc -p tsconfig.src-consumer.json --noEmit"
+    "test": "node --experimental-strip-types --test src/routes-api-converter.test.ts src/spec-types.test.ts src/crud-method.test.ts src/crud-method.cases.test.ts src/crud-service-source.test.ts src/casing-strategy.test.ts src/datasource-naming.test.ts src/paths.test.ts src/pluralizer.test.ts src/settings.test.ts src/reference-verifier.test.ts src/datasource-type-tree.test.ts src/deterministic-type-converter.test.ts src/deterministic-default-value-converter.test.ts && tsc -p tsconfig.exports.json --noEmit && tsc -p tsconfig.src-consumer.json --noEmit"
   },
   "dependencies": {
     "@deterministic-code/deterministic-generators-common": "github:deterministic-code/deterministic-generators-common#main",
