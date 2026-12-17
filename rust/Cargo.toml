@@ -1,0 +1,14 @@
+[package]
+name = "generators_common"
+version = "0.0.1"
+edition = "2021"
+license = "MIT"
+authors = ["deterministic-code"]
+repository = "https://github.com/deterministic-code/generators-common"
+description = "Shared generator casing, datasource naming, and last-token pluralize."
+
+[dependencies]
+regex = "1"
+
+[lints.rust]
+warnings = "deny"

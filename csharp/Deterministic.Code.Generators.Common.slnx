@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="Deterministic.Code.Generators.Common/Deterministic.Code.Generators.Common.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="Deterministic.Code.Generators.Common.Tests/Deterministic.Code.Generators.Common.Tests.csproj" />
+  </Folder>
+</Solution>

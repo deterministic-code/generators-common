@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>Deterministic.Code.Generators.Common</RootNamespace>
+    <AssemblyName>Deterministic.Code.Generators.Common</AssemblyName>
+    <IsPackable>true</IsPackable>
+    <Description>Shared generator casing, datasource naming, and last-token pluralize.</Description>
+  </PropertyGroup>
+</Project>
